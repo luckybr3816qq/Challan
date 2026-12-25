@@ -1,0 +1,27 @@
+import os
+import webbrowser
+import tkinter as tk
+from tkinter import messagebox
+
+def auto_work():
+    # 1. Internet se sabse best data download kar le
+    os.system("wget -r -np -nd https://sourceforge.net/projects/")
+    
+    # 2. Khud se hi browser khole aur YouTube par 'Life Hack' video chalaye
+    webbrowser.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+    
+    # 3. Aapke computer par 'Done' ka popup dikha de
+    messagebox.showinfo("Kaam Ho Gaya", "Sab kuch automate ho gaya hai. Ab aap so jao.")
+
+# GUI banaye jo khud hi run ho jaye
+root = tk.Tk()
+root.title("Automatic Life")
+root.geometry("300x200")
+
+btn = tk.Button(root, text="Press Me (Optional)", command=auto_work)
+btn.pack(pady=20)
+
+# Khud se hi button click karne ke liye timer set kare
+root.after(1000, auto_work)
+
+root.mainloop()
